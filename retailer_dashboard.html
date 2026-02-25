@@ -1,0 +1,113 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FSO Dashboard - AgriTrust AI</title>
+    <link rel="stylesheet" href="{% static 'retailer.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="{% url 'select_role' %}" class="home-icon">
+        <i class="fas fa-home"></i>
+    </a>
+    <div class="brand">
+        <h2>🌿 AgriTrust AI</h2>
+        <p>FSO Dashboard</p>
+    </div>
+</header>
+
+<div class="container">
+
+<h2>Inventory</h2>
+
+<table>
+<thead>
+<tr>
+    <th>Image</th> 
+    <th>Product</th>
+    <th>Batch</th>
+    <th>Quantity</th>
+    <th>Harvest Date</th>
+    <th>Farm</th>
+    <th>Status</th>
+    <th>Safety Score</th>
+    <th>Lab Report</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for product in products %}
+<tr>
+
+   
+    <td>
+        {% if product.farmer_image %}
+            <img src="{{ product.farmer_image.url }}"
+                 alt="Product Image"
+                 width="80"
+                 style="border-radius:6px;">
+        {% else %}
+            No Image
+        {% endif %}
+    </td>
+
+    <td>{{ product.name }}</td>
+    <td>{{ product.batch }}</td>
+    <td>{{ product.quantity }} {{ product.unit }}</td>
+    <td>{{ product.harvest_date }}</td>
+    <td>{{ product.farm_name }}</td>
+
+    
+    <td>
+        {% if product.is_verified %}
+            <span style="color:green; font-weight:bold;">
+                ✔ Verified
+            </span>
+        {% else %}
+            <form method="POST" action="{% url 'verify_product' %}">
+                {% csrf_token %}
+                <input type="hidden" name="batch" value="{{ product.batch }}">
+                <button type="submit">Verify</button>
+            </form>
+        {% endif %}
+    </td>
+
+   
+    <td>
+        {% if product.safety_score %}
+            {{ product.safety_score }}/100
+        {% else %}
+            -
+        {% endif %}
+    </td>
+
+    <td>
+        {% if product.lab_report %}
+            <a href="{{ product.lab_report.url }}" target="_blank">
+                View Report
+            </a>
+        {% else %}
+            <form method="POST"
+                  enctype="multipart/form-data"
+                  action="{% url 'upload_lab_report' product.id %}">
+                {% csrf_token %}
+                <input type="file" name="lab_report" required>
+                <button type="submit">Upload</button>
+            </form>
+        {% endif %}
+    </td>
+
+</tr>
+{% endfor %}
+
+</tbody>
+</table>
+
+</div>
+
+</body>
+</html>

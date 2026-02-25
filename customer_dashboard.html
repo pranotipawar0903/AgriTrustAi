@@ -1,0 +1,268 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>AgriTrust - Customer</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+body{
+    font-family:'Segoe UI',sans-serif;
+    margin:0;
+
+    /* Background color applied */
+    background: rgba(62, 99, 69, 0.95);
+    color:#1f2937;
+}
+
+/* HEADER */
+header{
+    background:white;
+    padding:20px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 4px 15px rgba(0,0,0,0.2);
+}
+
+.home-btn{
+    background:#065f46;
+    color:white;
+    padding:10px 20px;
+    border-radius:8px;
+    text-decoration:none;
+    font-weight:bold;
+    transition:0.3s;
+}
+.home-btn:hover{background:#064e3b;}
+
+header h1{
+    margin:0;
+    font-size:26px;
+    color:#065f46;
+}
+
+/* CONTAINER */
+.container{
+    width:95%;
+    max-width:1400px;
+    margin:40px auto;
+}
+
+/* CARD */
+.card{
+    background:white;
+    padding:35px;
+    border-radius:18px;
+    margin-bottom:40px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+select,button,input,textarea{
+    padding:12px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    font-size:16px;
+}
+
+button{
+    background:#065f46;
+    color:white;
+    cursor:pointer;
+    font-weight:bold;
+}
+button:hover{background:#064e3b;}
+
+.hidden{display:none;}
+
+/* SUPPLY STEPS */
+.steps{
+    display:flex;
+    justify-content:space-between;
+    margin-top:40px;
+}
+
+.step{
+    text-align:center;
+    width:20%;
+}
+
+.step-circle{
+    width:60px;
+    height:60px;
+    background:#16a34a;
+    color:white;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:auto;
+    font-size:22px;
+}
+
+/* TRUST GRID */
+.trust-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+    text-align:center;
+}
+
+.trust-box{
+    background:#f0fdf4;
+    padding:20px;
+    border-radius:15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="{% url 'select_role' %}" class="home-btn">
+        <i class="fa-solid fa-house"></i> Home
+    </a>
+    <h1><i class="fa-solid fa-leaf"></i> AgriTrust - Customer</h1>
+</header>
+
+<div class="container">
+
+<!-- PRODUCT SELECTION -->
+<div class="card">
+    <h2><i class="fa-solid fa-qrcode"></i> Search Product ID</h2>
+
+    <select id="productSelect">
+        <option value="">Select Product</option>
+
+        {% for product in products %}
+            <option value="{{ product.id }}">
+                {{ product.name }} - {{ product.code }}
+            </option>
+        {% empty %}
+            <option value="">No products available</option>
+        {% endfor %}
+    </select>
+
+    <button onclick="scanProduct()">Proceed</button>
+</div>
+
+<div id="productSection" class="hidden">
+
+<!-- SUPPLY CHAIN -->
+<div class="card">
+    <h2><i class="fa-solid fa-truck-fast"></i> Supply Chain</h2>
+
+    <div class="steps">
+        <div class="step">
+            <div class="step-circle"><i class="fa-solid fa-seedling"></i></div>
+            <p>Harvest</p>
+        </div>
+
+        <div class="step">
+            <div class="step-circle"><i class="fa-solid fa-check-circle"></i></div>
+            <p>Quality Check</p>
+        </div>
+
+        <div class="step">
+            <div class="step-circle"><i class="fa-solid fa-truck"></i></div>
+            <p>Transport</p>
+        </div>
+
+        <div class="step">
+            <div class="step-circle"><i class="fa-solid fa-flask"></i></div>
+            <p>Lab Test</p>
+        </div>
+
+        <div class="step">
+            <div class="step-circle"><i class="fa-solid fa-store"></i></div>
+            <p>Retail</p>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <h2><i class="fa-solid fa-award"></i> Trust & Transparency</h2>
+
+    <div class="trust-grid">
+        <div class="trust-box">
+            <i class="fa-solid fa-shield-halved fa-2x"></i>
+            <p>Ai Integrated</p>
+        </div>
+
+        <div class="trust-box">
+            <i class="fa-solid fa-leaf fa-2x"></i>
+            <p>100% Organic Certified</p>
+        </div>
+
+       
+        <div class="trust-box">
+            <i class="fa-solid fa-globe fa-2x"></i>
+            <p>Farm to Fork Tracking</p>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <h2>Product Details</h2>
+
+    <div id="productDetails">
+        <p><strong>Name:</strong> <span id="detailName"></span></p>
+        <p><strong>Batch Code:</strong> <span id="detailCode"></span></p>
+        <p><strong>Quantity:</strong> <span id="detailQuantity"></span></p>
+    </div>
+</div>
+
+<div class="card">
+    <h2><i class="fa-solid fa-star"></i> Rate This Product</h2>
+
+    <form method="POST" action="{% url 'submit_rating' %}">
+        {% csrf_token %}
+
+        <input type="hidden" name="product_id" id="productIdInput">
+
+        <input type="text" name="customer_name" placeholder="Your Name" required style="width:100%;margin-bottom:15px;">
+
+        <select name="rating" required style="width:100%;margin-bottom:15px;">
+            <option value="">Select Rating</option>
+            <option value="5">⭐⭐⭐⭐⭐ (5)</option>
+            <option value="4">⭐⭐⭐⭐ (4)</option>
+            <option value="3">⭐⭐⭐ (3)</option>
+            <option value="2">⭐⭐ (2)</option>
+            <option value="1">⭐ (1)</option>
+        </select>
+
+        <textarea name="comment" rows="4" placeholder="Comment (optional)" style="width:100%;margin-bottom:15px;"></textarea>
+
+        <button type="submit">Submit Rating</button>
+    </form>
+</div>
+
+</div>
+
+<script>
+function scanProduct(){
+    let select = document.getElementById("productSelect");
+    let productId = select.value;
+
+    if(productId===""){
+        alert("Please select product first!");
+        return;
+    }
+
+    document.getElementById("productSection").classList.remove("hidden");
+    document.getElementById("productIdInput").value = productId;
+
+    let selectedText = select.options[select.selectedIndex].text;
+
+    let parts = selectedText.split(" - ");
+
+    document.getElementById("detailName").innerText = parts[0];
+    document.getElementById("detailCode").innerText = parts[1];
+    document.getElementById("detailQuantity").innerText = "Available in stock";
+}
+</script>
+
+</body>
+</html>

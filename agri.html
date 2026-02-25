@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AgriTrust — New Agriculture Technologies</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+/* GLOBAL STYLES */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0; padding: 0;
+    background: linear-gradient(rgba(10,40,20,0.75), rgba(10,40,20,0.75)),
+                url('https://images.unsplash.com/photo-1500382017468-9049fed747ef');
+    background-size: cover;
+    color: #fff;
+}
+
+/* NAVIGATION */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0,0,0,0.55);
+    padding: 1rem 2rem;
+    position: sticky;
+    top: 0;
+}
+nav .logo { font-size: 1.6rem; font-weight: bold; color: #a5d6a7; }
+nav a {
+    color: #e0f2f1;
+    margin-left: 1rem;
+    text-decoration: none;
+    font-size: 1rem;
+}
+nav a:hover { color: #64dd17; font-weight: bold; }
+
+/* MAIN LAYOUT */
+main {
+    padding: 2rem 3rem;
+}
+h1 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: #a5d6a7;
+}
+
+/* TECHNOLOGY CARDS */
+.tech-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.8rem;
+}
+.tech-card {
+    background: rgba(255,255,255,0.11);
+    padding: 1rem;
+    border-radius: 12px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    text-align: center;
+}
+.tech-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+.tech-card h3 { margin: 0.8rem 0 0.4rem; color: #a5d6a7; }
+.tech-card p { font-size: 0.88rem; }
+.tech-card a {
+    display: inline-block;
+    margin-top: 0.6rem;
+    padding: 0.4rem 0.8rem;
+    background: #64dd17;
+    color: #000;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 6px;
+}
+.tech-card a:hover { background: #a5d6a7; }
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    nav { flex-direction: column; gap: 0.5rem; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+    <div class="logo"><a href="{% url 'select_role' %}">AgriTrust</a></div>
+    <div>
+        <a href="#tech">Technologies</a>
+       <a href="{% url 'about' %}">About Us</a>
+        <a href="{% url 'contact' %}">Contact</a>
+        <a href="{% url 'ai_page' %}"></a>
+    </div>
+</nav>
+
+<main>
+    <h1>🚜 New Agriculture Technologies Transforming Farming</h1>
+    <div class="tech-grid" id="tech">
+
+     
+        <div class="tech-card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/0/0f/FarmBot_Genesis_working_indoors.jpg" alt="FarmBot">
+            <h3>FarmBot</h3>
+            <p>An open‑source precision farming robot that plants, waters, and manages crops autonomously.</p>
+            <a href="https://en.wikipedia.org/wiki/FarmBot" target="_blank">Read More</a>
+        </div>
+
+        <div class="tech-card">
+            <img src="https://ifarm.fi/static/media/interior.abcdef.jpg" alt="iFarm Vertical Farming">
+            <h3>iFarm Vertical Farming</h3>
+            <p>Automated indoor vertical farming system using sensors and AI for pesticide‑free production.</p>
+            <a href="https://en.wikipedia.org/wiki/IFarm" target="_blank">Read More</a>
+        </div>
+
+        <div class="tech-card">
+            <img src="https://images.pexels.com/photos/326791/pexels-photo-326791.jpeg" alt="Precision Agriculture Drones">
+            <h3>Precision Agriculture Drones</h3>
+            <p>Drones with real‑time imaging and AI support crop monitoring, spraying, and field mapping.</p>
+            <a href="https://ecobees.in/precision-agriculture/" target="_blank">Read More</a>
+        </div>
+
+        <div class="tech-card">
+            <img src="https://images.pexels.com/photos/461064/pexels-photo-461064.jpeg" alt="Heavy‑Lift Agricultural Drones">
+            <h3>Heavy‑Lift Drones</h3>
+            <p>Larger quadcopter drones that spray fertilizers and plant nutrients over wide fields efficiently.</p>
+            <a href="https://www.greyb.com/blog/agriculture-technology-trends/" target="_blank">Read More</a>
+        </div>
+
+        <div class="tech-card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/8/83/Autonomous_Tractor.jpg" alt="Autonomous Tractors">
+            <h3>Autonomous Tractors</h3>
+            <p>Driverless tractors using GPS and AI for planting, tilling, and harvesting without operators.</p>
+            <a href="https://www.inventiva.co.in/trends/top-10-agritech-innovations-in-2026/" target="_blank">Read More</a>
+        </div>
+
+        <div class="tech-card">
+            <img src="https://images.pexels.com/photos/128231/pexels-photo-128231.jpeg" alt="IoT Soil Sensors">
+            <h3>IoT Soil Sensors</h3>
+            <p>Smart sensors that measure soil moisture and nutrients in real time for optimized irrigation.</p>
+            <a href="https://farmonaut.com/" target="_blank">Read More</a>
+        </div>
+
+        <div class="tech-card">
+            <img src="https://images.pexels.com/photos/459225/pexels-photo-459225.jpeg" alt="Remote Sensing Satellite">
+            <h3>Satellite Crop Monitoring</h3>
+            <p>Satellite images help farmers analyze crop health and plan actions from space.</p>
+            <a href="https://www.holtags.com/blog/guide-to-new-farming-technologies/" target="_blank">Read More</a>
+        </div>
+
+        <div class="tech-card">
+            <img src="https://images.pexels.com/photos/67636/tractor-cultivator-field-crops-67636.jpeg" alt="Automated Harvesters">
+            <h3>Automated Harvesters</h3>
+            <p>Robotic harvest machines speed up crop collection and reduce manual labor.</p>
+            <a href="https://www.reddit.com/r/u_kavyaorganicfarm/comments/1bdxy94" target="_blank">Read More</a>
+        </div>
+
+        <div class="tech-card">
+            <img src="https://images.pexels.com/photos/159628/machine-detail-metal-tracks-159628.jpeg" alt="Smart Irrigation Systems">
+            <h3>Smart Irrigation</h3>
+            <p>Systems use weather and soil data to water crops precisely and save water.</p>
+            <a href="https://farmonaut.com/asia/agritech-drone-machinery-top-7-agritech-in-india-trends" target="_blank">Read More</a>
+        </div>
+
+        <div class="tech-card">
+            <img src="https://images.pexels.com/photos/1108099/pexels-photo-1108099.jpeg" alt="Crop Disease AI Detection">
+            <h3>AI Crop Disease Detection</h3>
+            <p>AI models that analyze crop images and sensor data to detect diseases early.</p>
+            <a href="https://timesofindia.indiatimes.com/city/allahabad/iiit-a-researchers-develop-ai-tech-for-real-time-crop-disease-detection-in-indian-farms/articleshow/123370013.cms" target="_blank">Read More</a>
+        </div>
+
+        <div class="tech-card">
+            <img src="https://images.pexels.com/photos/235065/pexels-photo-235065.jpeg" alt="Nano Ganesh Irrigation">
+            <h3>Nano Ganesh Irrigation</h3>
+            <p>Mobile‑controlled irrigation system lets farmers turn water pumps on/off remotely.</p>
+            <a href="https://en.wikipedia.org/wiki/Nano_Ganesh" target="_blank">Read More</a>
+        </div>
+
+        <div class="tech-card">
+            <img src="https://images.pexels.com/photos/4117003/pexels-photo-4117003.jpeg" alt="Hands Free Farming">
+            <h3>Hands Free Hectare</h3>
+            <p>Fully autonomous farming experiment where robots planted and harvested crops.</p>
+            <a href="https://en.wikipedia.org/wiki/Hands_Free_Hectare" target="_blank">Read More</a>
+        </div>
+
+        
+        <div class="tech-card">
+            <img src="https://images.pexels.com/photos/4851477/pexels-photo-4851477.jpeg" alt="Robotic Weed Removal">
+            <h3>Automated Weed Robots</h3>
+            <p>Robots using computer vision remove weeds without harmful chemicals.</p>
+            <a href="https://en.wikipedia.org/wiki/FarmWise" target="_blank">Read More</a>
+        </div>
+
+       
+        <div class="tech-card">
+            <img src="https://images.pexels.com/photos/730896/pexels-photo-730896.jpeg" alt="Vertical Farming">
+            <h3>Vertical Farming Systems</h3>
+            <p>Indoor stacked farming improves space use and water efficiency.</p>
+            <a href="https://en.wikipedia.org/wiki/IFarm" target="_blank">Read More</a>
+        </div>
+
+        
+        <div class="tech-card">
+            <img src="https://images.pexels.com/photos/5886045/pexels-photo-5886045.jpeg" alt="Connected Farmer Platforms">
+            <h3>Connected Farmer Platforms</h3>
+            <p>Software systems combine satellite, farm, and weather data for smarter decisions.</p>
+            <a href="https://farmtechx.com/blog/agricultural-technology-innovations-guide" target="_blank">Read More</a>
+        </div>
+
+    </div>
+</main>
+
+</body>
+</html>

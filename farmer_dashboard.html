@@ -1,0 +1,148 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Farmer Dashboard - AgriTrust AI</title>
+    <link rel="stylesheet" href="{% static 'farmer.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+
+<body>
+
+<a href="{% url 'select_role' %}" class="home-icon">
+    <i class="fas fa-home"></i>
+</a>
+
+<div class="container">
+
+    
+    <h1 class="dashboard-title">🌾 Farmer Dashboard</h1>
+
+    
+    <div class="form-card">
+        <h2 class="form-title">Register New Product</h2>
+
+       
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="form-grid">
+
+                <div class="input-group">
+                    <label>Product Name</label>
+                    <input name="name" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Category</label>
+                    <input name="category" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Quantity</label>
+                    <input name="quantity" type="number" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Unit (kg)</label>
+                    <input name="unit" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Harvest Date</label>
+                    <input name="harvest_date" type="date" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Status</label>
+                    <input name="status" required>
+                </div>
+
+               
+                <div class="input-group">
+                    <label>Upload Product Image</label>
+                    <input type="file" name="farmer_image" accept="image/*">
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Register Product
+                </button>
+
+            </div>
+        </form>
+    </div>
+
+   
+    {% for product in products %}
+    <div class="product-card">
+
+        <h3>{{ product.name }}</h3>
+
+        {% if product.farmer_image %}
+    <img src="{{ product.farmer_image.url }}" 
+         width="200" 
+         style="border-radius:8px;">
+{% endif %}
+        <p><strong>Batch:</strong> {{ product.batch }}</p>
+        <p><strong>Quantity:</strong> {{ product.quantity }} {{ product.unit }}</p>
+        <p><strong>Status:</strong> {{ product.status }}</p>
+
+        <button onclick="generateQR(
+            '{{ product.name }}',
+            '{{ product.batch }}',
+            '{{ product.category }}',
+            '{{ product.quantity }}',
+            '{{ product.unit }}',
+            '{{ product.status }}',
+            '{{ product.harvest_date }}'
+        )">
+            Generate QR Code
+        </button>
+
+    </div>
+    {% endfor %}
+
+</div>
+
+
+<div id="qrModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6); justify-content:center; align-items:center;">
+    <div style="background:white; padding:30px; border-radius:10px; text-align:center;">
+        <h3>Product QR Code</h3>
+        <div id="qrcode"></div>
+        <br>
+        <button onclick="closeQR()">Close</button>
+    </div>
+</div>
+
+<script>
+function generateQR(name, batch, category, quantity, unit, status, harvestDate){
+
+    document.getElementById("qrModal").style.display = "flex";
+
+    let qrContainer = document.getElementById("qrcode");
+    qrContainer.innerHTML = "";
+
+    let productDetails = `
+Product Name: ${name}
+Batch: ${batch}
+Category: ${category}
+Quantity: ${quantity} ${unit}
+Status: ${status}
+Harvest Date: ${harvestDate}
+    `;
+
+    new QRCode(qrContainer, {
+        text: productDetails,
+        width: 180,
+        height: 180
+    });
+}
+
+function closeQR(){
+    document.getElementById("qrModal").style.display = "none";
+}
+</script>
+
+</body>
+</html>

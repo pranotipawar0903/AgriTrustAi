@@ -1,0 +1,110 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AgriTrust — Farm Machinery</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'style2.css' %}">
+</head>
+<body>
+
+<nav>
+    <div class="logo"><a href="{% url 'select_role' %}">🌱 AgriTrust</a></div>
+    <div>
+        <a href="#machines">Machinery</a>
+        <a href="{% url 'about' %}">About Us</a>
+        <a href="{% url 'contact' %}">Contact</a>
+        <a href="{% url 'ai_page' %}">AI</a>
+    </div>
+</nav>
+
+<main>
+    <h1>🚜 Modern Farm Machinery Transforming Agriculture</h1>
+    <div class="tech-grid" id="machines">
+
+        <!-- Machinery 1 -->
+        <div class="tech-card">
+            <img src="https://www.agriculture.com/sites/default/files/styles/article_featured_retina/public/2021-04/John-Deere-tractor-05_0.jpg" alt="Autonomous Tractor">
+            <h3>Autonomous Tractor</h3>
+            <p>Driverless tractor with GPS navigation and AI for plowing, planting, and harvesting.</p>
+            <a href="https://en.wikipedia.org/wiki/Autonomous_tractor" target="_blank">Read More</a>
+        </div>
+
+        <!-- Machinery 2 -->
+        <div class="tech-card">
+            <img src="https://www.tractordata.com/images/photos/massey-ferguson-7295.jpg" alt="Combine Harvester">
+            <h3>Combine Harvester</h3>
+            <p>Machine that harvests, threshes, and cleans crops efficiently in one operation.</p>
+            <a href="https://en.wikipedia.org/wiki/Combine_harvester" target="_blank">Read More</a>
+        </div>
+
+        <!-- Machinery 3 -->
+        <div class="tech-card">
+            <img src="https://www.agriculture.com/sites/default/files/styles/article_featured_retina/public/2020-05/sprayer-field.jpg" alt="Crop Sprayer">
+            <h3>Crop Sprayer</h3>
+            <p>Equipment for spraying fertilizers, herbicides, or pesticides over crops precisely.</p>
+            <a href="https://en.wikipedia.org/wiki/Sprayer" target="_blank">Read More</a>
+        </div>
+
+        <!-- Machinery 4 -->
+        <div class="tech-card">
+            <img src="https://www.farminguk.com/news-media/1000x650/2023/06/roland_baler.jpg" alt="Baler Machine">
+            <h3>Baler</h3>
+            <p>Machine that compacts hay, straw, or crop residue into bales for easy transport.</p>
+            <a href="https://en.wikipedia.org/wiki/Baler" target="_blank">Read More</a>
+        </div>
+
+        <!-- Machinery 5 -->
+        <div class="tech-card">
+            <img src="https://www.agriculture.com/sites/default/files/styles/article_featured_retina/public/2020-05/seed-drill.jpg" alt="Seed Drill">
+            <h3>Seed Drill</h3>
+            <p>Planting machine that sows seeds in uniform rows and precise depth for higher yield.</p>
+            <a href="https://en.wikipedia.org/wiki/Seed_drill" target="_blank">Read More</a>
+        </div>
+
+        <!-- Machinery 6 -->
+        <div class="tech-card">
+            <img src="https://www.irrigationtutorials.com/images/irrigation-sprinkler.jpg" alt="Irrigation Sprinkler">
+            <h3>Irrigation Sprinkler</h3>
+            <p>Automated system to water crops evenly using controlled sprinklers or drip irrigation.</p>
+            <a href="https://en.wikipedia.org/wiki/Irrigation" target="_blank">Read More</a>
+        </div>
+
+        <!-- Machinery 7 -->
+        <div class="tech-card">
+            <img src="https://www.tractordata.com/images/photos/massey-ferguson-35.jpg" alt="Rotavator">
+            <h3>Rotavator</h3>
+            <p>Machine used for soil preparation, breaking clods and mixing nutrients efficiently.</p>
+            <a href="https://en.wikipedia.org/wiki/Rotavator" target="_blank">Read More</a>
+        </div>
+
+        <!-- Machinery 8 -->
+        <div class="tech-card">
+            <img src="https://www.tractordata.com/images/photos/farm_rake.jpg" alt="Hay Rake">
+            <h3>Hay Rake</h3>
+            <p>Machine that gathers cut hay or straw into windrows for drying and baling.</p>
+            <a href="https://en.wikipedia.org/wiki/Hay_rake" target="_blank">Read More</a>
+        </div>
+
+        <!-- Machinery 9 -->
+        <div class="tech-card">
+            <img src="https://www.tractordata.com/images/photos/plough.jpg" alt="Plough">
+            <h3>Plough</h3>
+            <p>Essential tool for turning over soil before sowing seeds to prepare the seedbed.</p>
+            <a href="https://en.wikipedia.org/wiki/Plough" target="_blank">Read More</a>
+        </div>
+
+        <!-- Machinery 10 -->
+        <div class="tech-card">
+            <img src="https://www.farminguk.com/news-media/1000x650/2023/06/round-baler.jpg" alt="Round Baler">
+            <h3>Round Baler</h3>
+            <p>Special baler that produces large round bales of hay or straw for easy handling.</p>
+            <a href="https://en.wikipedia.org/wiki/Baler" target="_blank">Read More</a>
+        </div>
+
+    </div>
+</main>
+
+</body>
+</html>

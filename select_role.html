@@ -1,0 +1,66 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AgriTrust</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+   <link rel="stylesheet" href="{% static 'style1.css' %}">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">🌱 AgriTrust</div>
+
+    <nav class="nav-links">
+        <a href="{% url 'agri' %}">AgriTool</a>
+        <a href="{% url 'machine' %}">Farm Machineries</a>
+        <a href="{% url 'fertilizer' %}">Fertilizers</a>
+        <a href="{% url 'about' %}">About Us</a>
+    </nav>
+
+    <a href="{% url 'ai_page' %}" class="ask-ai-btn">🤖 Ask Me</a>
+</header>
+
+<section class="role-section">
+
+    <div class="section-title">
+        <h2>Select Your Role</h2>
+        <p>Choose how you want to continue</p>
+    </div>
+
+    <div class="card-container">
+
+        <div class="role-card">
+            <div class="icon">👨‍🌾</div>
+            <h3>Farmer</h3>
+            <p>Manage crops, upload reports and generate QR codes.</p>
+            <a href="{% url 'farmer_login' %}" class="btn">Continue</a>
+        </div>
+
+        <div class="role-card">
+            <div class="icon">🏬</div>
+            <h3>Food Safety Officer[FSO]</h3>
+            <p> verify products and update availability.</p>
+            <a href="{% url 'retailer_login' %}" class="btn">Continue</a>
+        </div>
+
+        <div class="role-card">
+            <div class="icon">👩‍💻</div>
+            <h3>Customer</h3>
+            <p>Scan QR code and check product journey details.</p>
+            <a href="{% url 'customer_dashboard' %}" class="btn">Continue</a>
+        </div>
+
+    </div>
+
+</section>
+
+<footer class="footer">
+    © 2026 AgriTrust | Secure • Transparent
+</footer>
+
+<script src="{% static 'script.js' %}"></script>
+</body>
+</html>

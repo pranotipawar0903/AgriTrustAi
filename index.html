@@ -1,0 +1,87 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriTrust AI</title>
+
+   
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body>
+
+
+<header class="navbar">
+
+    <div class="logo">🌱 AgriTrust AI</div>
+
+   
+
+</header>
+
+
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Building Trust From Farm to Fork</h1>
+        <p>
+            A food traceability platform ensuring transparency,
+            safety and authenticity.
+        </p>
+
+        <a href="{% url 'select_role' %}" class="btn-green">
+            Get Started
+        </a>
+    </div>
+</section>
+
+
+
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <div class="footer-box">
+            <h4>About Us</h4>
+            <p>
+                AgriTrust ensures transparency in agriculture
+                supply chains using AI technology.
+            </p>
+        </div>
+
+        <div class="footer-box">
+            <h4>Services</h4>
+            <p>
+                Crop Monitoring<br>
+                Grading<br>
+                Supply Chain Tracking
+            </p>
+        </div>
+
+        <div class="footer-box">
+            <h4>Contact</h4>
+            <p>
+                Email: support@agritrust.org<br>
+                Phone: +91 9876543210
+            </p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 AgriTrust | Secure • Transparent
+    </div>
+
+</footer>
+
+
+
+<script src="{% static 'script.js' %}"></script>
+
+</body>
+</html>

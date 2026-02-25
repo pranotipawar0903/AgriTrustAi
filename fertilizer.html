@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AgriTrust — Fertilizers</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+/* GLOBAL STYLES */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0; padding: 0;
+    background: linear-gradient(rgba(10,40,20,0.75), rgba(10,40,20,0.75)),
+                url('https://images.unsplash.com/photo-1500382017468-9049fed747ef');
+    background-size: cover;
+    color: #fff;
+}
+
+/* NAVIGATION */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0,0,0,0.55);
+    padding: 1rem 2rem;
+    position: sticky;
+    top: 0;
+}
+nav .logo { font-size: 1.6rem; font-weight: bold; color: #a5d6a7; }
+nav a {
+    color: #e0f2f1;
+    margin-left: 1rem;
+    text-decoration: none;
+    font-size: 1rem;
+}
+nav a:hover { color: #64dd17; font-weight: bold; }
+
+/* MAIN LAYOUT */
+main {
+    padding: 2rem 3rem;
+}
+h1 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: #a5d6a7;
+}
+
+/* FERTILIZER CARDS */
+.tech-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.8rem;
+}
+.tech-card {
+    background: rgba(255,255,255,0.11);
+    padding: 1rem;
+    border-radius: 12px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    text-align: center;
+}
+.tech-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+.tech-card h3 { margin: 0.8rem 0 0.4rem; color: #a5d6a7; }
+.tech-card p { font-size: 0.88rem; }
+.tech-card a {
+    display: inline-block;
+    margin-top: 0.6rem;
+    padding: 0.4rem 0.8rem;
+    background: #64dd17;
+    color: #000;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 6px;
+}
+.tech-card a:hover { background: #a5d6a7; }
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    nav { flex-direction: column; gap: 0.5rem; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+    <div class="logo"><a href="{% url 'select_role' %}">AgriTrust</a></div>
+    <div>
+        <a href="#fertilizers">Fertilizers</a>
+        <a href="{% url 'about' %}">About Us</a>
+        <a href="{% url 'contact' %}">Contact</a>
+    </div>
+</nav>
+
+<main>
+    <h1>🌱 Common Fertilizers and Their Uses</h1>
+    <div class="tech-grid" id="fertilizers">
+
+        <!-- Fertilizer 1 -->
+        <div class="tech-card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/5/50/Urea_Granules.jpg" alt="Urea">
+            <h3>Urea</h3>
+            <p>Provides nitrogen to boost leaf and stem growth in crops.</p>
+            <a href="https://en.wikipedia.org/wiki/Urea" target="_blank">Read More</a>
+        </div>
+
+        <!-- Fertilizer 2 -->
+        <div class="tech-card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/f/fc/Ammonium_nitrate.jpg" alt="Ammonium Nitrate">
+            <h3>Ammonium Nitrate</h3>
+            <p>Supplies nitrogen for quick plant growth; used in cereals and vegetables.</p>
+            <a href="https://en.wikipedia.org/wiki/Ammonium_nitrate" target="_blank">Read More</a>
+        </div>
+
+        <!-- Fertilizer 3 -->
+        <div class="tech-card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/b/b6/Calcium_Nitrate.jpg" alt="Calcium Nitrate">
+            <h3>Calcium Nitrate</h3>
+            <p>Provides calcium and nitrogen; prevents blossom-end rot in vegetables.</p>
+            <a href="https://en.wikipedia.org/wiki/Calcium_nitrate" target="_blank">Read More</a>
+        </div>
+
+        <!-- Fertilizer 4 -->
+        <div class="tech-card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/1/1b/Di-ammonium_phosphate.jpg" alt="DAP">
+            <h3>Di-Ammonium Phosphate (DAP)</h3>
+            <p>High-phosphorus fertilizer promoting strong root development and early growth.</p>
+            <a href="https://en.wikipedia.org/wiki/Di-ammonium_phosphate" target="_blank">Read More</a>
+        </div>
+
+        <!-- Fertilizer 5 -->
+        <div class="tech-card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/e/e3/Superphosphate.jpg" alt="Superphosphate">
+            <h3>Superphosphate</h3>
+            <p>Provides phosphorus to stimulate root and flower development in plants.</p>
+            <a href="https://en.wikipedia.org/wiki/Superphosphate" target="_blank">Read More</a>
+        </div>
+
+        <!-- Fertilizer 6 -->
+        <div class="tech-card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/4/4f/Single_Superphosphate.jpg" alt="Single Superphosphate">
+            <h3>Single Superphosphate (SSP)</h3>
+            <p>Supplies phosphorus and calcium; improves root growth and soil fertility.</p>
+            <a href="https://en.wikipedia.org/wiki/Single_superphosphate" target="_blank">Read More</a>
+        </div>
+
+        <!-- Fertilizer 7 -->
+        <div class="tech-card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/e/e5/Potash_crystals.jpg" alt="Muriate of Potash">
+            <h3>Muriate of Potash (MOP)</h3>
+            <p>Provides potassium; enhances fruit quality, yield, and drought tolerance.</p>
+            <a href="https://en.wikipedia.org/wiki/Muriate_of_potash" target="_blank">Read More</a>
+        </div>
+
+        <!-- Fertilizer 8 -->
+        <div class="tech-card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/3/33/Organic_fertilizer.jpg" alt="Organic Fertilizer">
+            <h3>Organic Fertilizers</h3>
+            <p>Improves soil structure, water retention, and provides natural nutrients.</p>
+            <a href="https://en.wikipedia.org/wiki/Organic_fertilizer" target="_blank">Read More</a>
+        </div>
+
+        <!-- Fertilizer 9 -->
+        <div class="tech-card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/7/71/NPK_20-20-0.jpg" alt="NPK Fertilizer">
+            <h3>NPK Fertilizers</h3>
+            <p>Balanced combination of nitrogen, phosphorus, and potassium for overall growth.</p>
+            <a href="https://en.wikipedia.org/wiki/Fertilizer" target="_blank">Read More</a>
+        </div>
+
+        <!-- Fertilizer 10 -->
+        <div class="tech-card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/2/29/Ammonium_sulphate.jpg" alt="Ammonium Sulphate">
+            <h3>Ammonium Sulphate</h3>
+            <p>Provides nitrogen and sulfur; enhances protein content in crops.</p>
+            <a href="https://en.wikipedia.org/wiki/Ammonium_sulfate" target="_blank">Read More</a>
+        </div>
+
+        <!-- Fertilizer 11 -->
+        <div class="tech-card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/68/Zinc_sulfate.jpg" alt="Zinc Sulfate">
+            <h3>Zinc Sulfate</h3>
+            <p>Supplies zinc; improves enzyme activity and plant growth.</p>
+            <a href="https://en.wikipedia.org/wiki/Zinc_sulfate" target="_blank">Read More</a>
+        </div>
+
+        <!-- Fertilizer 12 -->
+        <div class="tech-card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/8/87/Iron_sulfate.jpg" alt="Iron Sulfate">
+            <h3>Iron Sulfate</h3>
+            <p>Corrects iron deficiency; improves chlorophyll formation and leaf color.</p>
+            <a href="https://en.wikipedia.org/wiki/Iron(II)_sulfate" target="_blank">Read More</a>
+        </div>
+
+        <!-- Fertilizer 13 -->
+        <div class="tech-card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/2/2b/Borax_Granules.jpg" alt="Boron Fertilizer">
+            <h3>Boron Fertilizer</h3>
+            <p>Supplies boron; supports flowering, fruiting, and sugar transport.</p>
+            <a href="https://en.wikipedia.org/wiki/Borax" target="_blank">Read More</a>
+        </div>
+
+        <!-- Fertilizer 14 -->
+        <div class="tech-card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/b/b7/Magnesium_sulfate.jpg" alt="Magnesium Sulfate">
+            <h3>Magnesium Sulfate</h3>
+            <p>Provides magnesium; important for chlorophyll production and enzyme activity.</p>
+            <a href="https://en.wikipedia.org/wiki/Magnesium_sulfate" target="_blank">Read More</a>
+        </div>
+
+        <!-- Fertilizer 15 -->
+        <div class="tech-card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/5/55/Phosphate_rock.jpg" alt="Phosphate Rock">
+            <h3>Phosphate Rock</h3>
+            <p>Slow-release phosphorus; improves root growth and soil fertility.</p>
+            <a href="https://en.wikipedia.org/wiki/Phosphate_rock" target="_blank">Read More</a>
+        </div>
+
+        <!-- Fertilizer 16 -->
+        <div class="tech-card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/3/33/Sodium_nitrate.jpg" alt="Sodium Nitrate">
+            <h3>Sodium Nitrate</h3>
+            <p>Provides nitrogen; boosts growth and foliage development.</p>
+            <a href="https://en.wikipedia.org/wiki/Sodium_nitrate" target="_blank">Read More</a>
+        </div>
+
+        <!-- Fertilizer 17 -->
+        <div class="tech-card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/d/d3/Monoammonium_phosphate.jpg" alt="Monoammonium Phosphate">
+            <h3>Monoammonium Phosphate (MAP)</h3>
+            <p>Supplies nitrogen and phosphorus; promotes early root development.</p>
+            <a href="https://en.wikipedia.org/wiki/Monoammonium_phosphate" target="_blank">Read More</a>
+        </div>
+
+        
+        <div class="tech-card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/4/43/Potassium_sulfate.jpg" alt="Potassium Sulfate">
+            <h3>Potassium Sulfate</h3>
+            <p>Provides potassium and sulfur; improves fruit quality and stress resistance.</p>
+            <a href="https://en.wikipedia.org/wiki/Potassium_sulfate" target="_blank">Read More</a>
+        </div>
+
+       
+        <div class="tech-card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/8/81/Calcium_Carbonate.jpg" alt="Lime">
+            <h3>Lime (Calcium Carbonate)</h3>
+            <p>Neutralizes acidic soils; supplies calcium to improve soil fertility.</p>
+            <a href="https://en.wikipedia.org/wiki/Lime_(material)" target="_blank">Read More</a>
+        </div>
+
+       
+        <div class="tech-card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/66/Micronutrients.jpg" alt="Micronutrients">
+            <h3>Micronutrients Fertilizer</h3>
+            <p>Supplies essential micronutrients like Fe, Zn, Mn for balanced plant growth.</p>
+            <a href="https://en.wikipedia.org/wiki/Micronutrient_(plant)" target="_blank">Read More</a>
+        </div>
+
+    </div>
+</main>
+
+</body>
+</html>

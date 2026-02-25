@@ -1,0 +1,183 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Developer Profiles — AgriTrust</title>
+    <link rel="stylesheet" href="{% static 'style2.css' %}"> <!-- Use existing AgriTrust CSS -->
+    <style>
+        /* Override/Add specific profile page styles */
+        body {
+            background: linear-gradient(rgba(10,40,20,0.75), rgba(10,40,20,0.75)),
+                        url('https://images.unsplash.com/photo-1500382017468-9049fed747ef');
+            background-size: cover;
+            color: #fff;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(0,0,0,0.55);
+            backdrop-filter: blur(8px);
+            border-bottom: 2px solid #64dd17;
+        }
+        header h1 { color: #a5d6a7; margin: 0; font-size: 2.5rem; }
+        header p { color: #e0f2f1; margin-top: 10px; font-size: 1.1rem; }
+
+        .container {
+            width: 90%;
+            margin: 40px auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .profile-card {
+            background: rgba(255,255,255,0.1);
+            padding: 1rem;
+            border-radius: 12px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+            text-align: center;
+            transition: transform 0.3s ease-in-out;
+            position: relative;
+        }
+
+        .profile-card:hover { transform: scale(1.05); }
+
+        .profile-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .profile-card h3 { color: #a5d6a7; margin: 10px 0 5px; }
+        .profile-card p { color: #e0f2f1; font-size: 0.95rem; margin-bottom: 8px; }
+        .profile-card .info p { font-size: 0.85rem; color: #cfcfcf; }
+        .profile-card .button {
+            background-color: #64dd17;
+            color: #000;
+            padding: 8px 15px;
+            border-radius: 6px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+        .profile-card .button:hover { background-color: #a5d6a7; }
+
+        .extra-info {
+            display: none;
+            background: rgba(255,255,255,0.08);
+            color: #f0f0f0;
+            padding: 12px;
+            margin-top: 8px;
+            border-radius: 8px;
+            text-align: left;
+            font-size: 0.85rem;
+        }
+
+        .back-button {
+            display: inline-block;
+            text-decoration: none;
+            color: #000;
+            background: #64dd17;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin: 20px auto;
+            display: block;
+            width: fit-content;
+        }
+        .back-button:hover { background-color: #a5d6a7; color: #000; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Developer Profiles</h1>
+    <p>Meet our talented Developers!</p>
+</header>
+
+<div style="text-align:center;">
+    <a href="{% url 'select_role' %}" class="back-button">← Back to Home</a>
+</div>
+
+<div class="container">
+
+    <div class="profile-card">
+        <img src="{% static 'pranoti.jpg' %}" alt="Pranoti Pawar">
+        <h3>Pranoti Pawar</h3>
+        <p>Completing Diploma in Computer Technology</p>
+        <div class="info">
+            <p><strong>Current Education:</strong> Computer Engineering</p>
+            <p><strong>Location:</strong> KBTCOE, Nashik</p>
+        </div>
+        <button class="button" onclick="toggleInfo('user1')">View Profile</button>
+        <div class="extra-info" id="user1">
+            <p><strong>Bio:</strong> Pranoti loves exploring new technologies, hiking, and gaming.</p>
+            <p><strong>Hobbies:</strong> Cooking, Gaming</p>
+        </div>
+    </div>
+
+    <div class="profile-card">
+        <img src="{% static 'vaishnavi.jpg' %}" alt="Vaishnavi Pardeshi">
+        <h3>Vaishnavi Pardeshi</h3>
+        <p>Completing Diploma in Computer Technology</p>
+        <div class="info">
+            <p><strong>Current Education:</strong> Computer Engineering</p>
+            <p><strong>Location:</strong> KBTCOE, Nashik</p>
+        </div>
+        <button class="button" onclick="toggleInfo('user2')">View Profile</button>
+        <div class="extra-info" id="user2">
+            <p><strong>Bio:</strong> Vaishnavi enjoys writing and traveling, exploring tech in free time.</p>
+            <p><strong>Hobbies:</strong> Writing, Traveling, Languages</p>
+        </div>
+    </div>
+
+    <div class="profile-card">
+        <img src="{% static 'nisha.jpg' %}" alt="Nisha Valve">
+        <h3>Nisha Valve</h3>
+        <p>Completing Diploma in IT</p>
+        <div class="info">
+            <p><strong>Current Education:</strong> Computer Engineering</p>
+            <p><strong>Location:</strong> KBTCOE, Nashik</p>
+        </div>
+        <button class="button" onclick="toggleInfo('user3')">View Profile</button>
+        <div class="extra-info" id="user3">
+            <p><strong>Bio:</strong> Nisha enjoys coding, gaming, and exploring new technologies.</p>
+            <p><strong>Hobbies:</strong> Coding, Cooking, Gaming</p>
+        </div>
+    </div>
+
+   
+    <div class="profile-card">
+        <img src="{% static 'nita.jpg' %}" alt="Nita Valve">
+        <h3>Nita Valve</h3>
+        <p>Completing Diploma in IT</p>
+        <div class="info">
+            <p><strong>Current Education:</strong> Computer Engineering</p>
+            <p><strong>Location:</strong> KBTCOE, Nashik</p>
+        </div>
+        <button class="button" onclick="toggleInfo('user4')">View Profile</button>
+        <div class="extra-info" id="user4">
+            <p><strong>Bio:</strong> Nita loves photography and traveling, exploring tech trends.</p>
+            <p><strong>Hobbies:</strong> Drawing, Photography, Traveling</p>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function toggleInfo(userId) {
+        const info = document.getElementById(userId);
+        info.style.display = (info.style.display === 'block') ? 'none' : 'block';
+    }
+</script>
+
+</body>
+</html>
